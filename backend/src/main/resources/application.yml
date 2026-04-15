@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: heima-dianping
+  datasource:
+    url: jdbc:h2:mem:dianping;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8090
+
+heima:
+  jwt:
+    secret: "heima-dianping-jwt-secret-min-32-characters-long!!"
+    expire-hours: 168
+
+logging:
+  level:
+    com.heima.dianping: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: jdbc:mysql://localhost:3306/heima_dianping?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
